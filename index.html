@@ -4,9 +4,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Dharshini Priya | Software Developer Portfolio</title>
 <meta name="description" content="Dharshini Priya - Computer Science Engineering student, Software Developer and AI/ML enthusiast.">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
@@ -22,255 +25,615 @@
   --border: rgba(255,255,255,.09);
 }
 
-* { margin:0; padding:0; box-sizing:border-box; scroll-behavior:smooth; } 
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
 body {
-  background:var(--bg);
-  color:var(--text);
-  font-family:'DM Sans',sans-serif;
-  line-height:1.7;
-  overflow-x:hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.7;
+  overflow-x: hidden;
 }
+
 body::before {
-  content:"";
-  position:fixed;
-  width:600px;height:600px;
-  top:-250px;right:-180px;
-  background:radial-gradient(circle,rgba(124,58,237,.16),transparent 70%);
-  pointer-events:none;z-index:-1;
+  content: "";
+  position: fixed;
+  width: 600px;
+  height: 600px;
+  top: -250px;
+  right: -180px;
+  background: radial-gradient(circle,rgba(124,58,237,.16),transparent 70%);
+  pointer-events: none;
+  z-index: -1;
 }
+
 body::after {
-  content:"";
-  position:fixed;
-  width:500px;height:500px;
-  bottom:-250px;left:-200px;
-  background:radial-gradient(circle,rgba(16,185,129,.10),transparent 70%);
-  pointer-events:none;z-index:-1;
+  content: "";
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  bottom: -250px;
+  left: -200px;
+  background: radial-gradient(circle,rgba(16,185,129,.10),transparent 70%);
+  pointer-events: none;
+  z-index: -1;
 }
-a { color:inherit;text-decoration:none; }
-.container { width:min(1120px,90%);margin:auto; }
-section { padding:100px 0;scroll-margin-top:75px; }
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: min(1120px,90%);
+  margin: auto;
+}
+
+section {
+  padding: 100px 0;
+  scroll-margin-top: 75px;
+}
+
 .section-tag {
-  color:var(--green);font-size:13px;font-weight:700;
-  letter-spacing:3px;text-transform:uppercase;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
 }
+
 .section-title {
-  font:700 clamp(30px,5vw,44px) 'Space Grotesk',sans-serif;
-  margin:8px 0 38px;
+  font: 700 clamp(30px,5vw,44px) 'Space Grotesk',sans-serif;
+  margin: 8px 0 38px;
 }
+
 .gradient {
-  background:linear-gradient(100deg,var(--purple),var(--blue),var(--green));
-  -webkit-background-clip:text;background-clip:text;color:transparent;
+  background: linear-gradient(100deg,var(--purple),var(--blue),var(--green));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 /* NAVIGATION */
+
 header {
-  position:fixed;top:0;width:100%;z-index:100;
-  background:rgba(8,11,22,.82);
-  backdrop-filter:blur(18px);
-  border-bottom:1px solid var(--border);
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  background: rgba(8,11,22,.82);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
 }
+
 nav {
-  height:72px;display:flex;align-items:center;
-  justify-content:space-between;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
+
 .logo {
-  font:700 23px 'Space Grotesk',sans-serif;
-  letter-spacing:-1px;
+  font: 700 23px 'Space Grotesk',sans-serif;
+  letter-spacing: -1px;
 }
-.logo span { color:var(--green); }
-.nav-links { display:flex;gap:28px;align-items:center; }
-.nav-links a { color:var(--muted);font-size:14px;transition:.25s; }
-.nav-links a:hover { color:var(--green); }
+
+.logo span {
+  color: var(--green);
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
+
+.nav-links a {
+  color: var(--muted);
+  font-size: 14px;
+  transition: .25s;
+}
+
+.nav-links a:hover {
+  color: var(--green);
+}
+
 .menu-btn {
-  display:none;background:none;color:white;
-  border:0;font-size:26px;cursor:pointer;
+  display: none;
+  background: none;
+  color: white;
+  border: 0;
+  font-size: 26px;
+  cursor: pointer;
 }
 
 /* HERO */
+
 .hero {
-  min-height:100vh;display:flex;align-items:center;
-  padding-top:110px;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 110px;
 }
+
 .hero-grid {
-  display:grid;grid-template-columns:1.2fr .8fr;
-  gap:65px;align-items:center;
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 65px;
+  align-items: center;
 }
+
 .availability {
-  display:inline-flex;align-items:center;gap:9px;
-  padding:8px 14px;border:1px solid var(--border);
-  background:rgba(255,255,255,.035);
-  border-radius:30px;color:#cbd5e1;font-size:12px;
-  margin-bottom:25px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.035);
+  border-radius: 30px;
+  color: #cbd5e1;
+  font-size: 12px;
+  margin-bottom: 25px;
 }
+
 .dot {
-  width:8px;height:8px;border-radius:50%;
-  background:var(--green);box-shadow:0 0 12px var(--green);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 12px var(--green);
 }
+
 .hero h1 {
-  font:700 clamp(43px,7vw,76px)/1.08 'Space Grotesk',sans-serif;
-  letter-spacing:-3px;margin-bottom:18px;
+  font: 700 clamp(43px,7vw,76px)/1.08 'Space Grotesk',sans-serif;
+  letter-spacing: -3px;
+  margin-bottom: 18px;
 }
+
 .hero h2 {
-  font:600 clamp(19px,3vw,25px) 'Space Grotesk',sans-serif;
-  color:#c5cce0;margin-bottom:20px;
+  font: 600 clamp(19px,3vw,25px) 'Space Grotesk',sans-serif;
+  color: #c5cce0;
+  margin-bottom: 20px;
 }
-.hero p { max-width:590px;color:var(--muted);font-size:16px; }
-.hero-buttons { display:flex;gap:14px;flex-wrap:wrap;margin-top:30px; }
+
+.hero p {
+  max-width: 590px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
 .btn {
-  display:inline-flex;align-items:center;justify-content:center;
-  padding:12px 21px;border-radius:10px;font-weight:700;
-  font-size:14px;transition:.25s;border:1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 21px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 14px;
+  transition: .25s;
+  border: 1px solid var(--border);
 }
+
 .btn-primary {
-  background:linear-gradient(110deg,#8b5cf6,#3b82f6);
-  color:white;border:0;
-  box-shadow:0 8px 28px rgba(99,102,241,.2);
+  background: linear-gradient(110deg,#8b5cf6,#3b82f6);
+  color: white;
+  border: 0;
+  box-shadow: 0 8px 28px rgba(99,102,241,.2);
 }
-.btn:hover { transform:translateY(-3px); }
-.btn-outline { color:var(--text);background:rgba(255,255,255,.04); }
-.social-links { display:flex;gap:20px;margin-top:28px; }
-.social-links a { color:var(--muted);font-size:14px; }
-.social-links a:hover { color:var(--green); }
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+.btn-outline {
+  color: var(--text);
+  background: rgba(255,255,255,.04);
+}
+
+.social-links {
+  display: flex;
+  gap: 20px;
+  margin-top: 28px;
+}
+
+.social-links a {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.social-links a:hover {
+  color: var(--green);
+}
 
 .photo-wrap {
-  width:min(340px,100%);aspect-ratio:1;margin:auto;
-  position:relative;padding:9px;border-radius:32px;
-  background:linear-gradient(140deg,var(--purple),var(--blue),var(--green));
-  box-shadow:0 20px 80px rgba(99,102,241,.18);
-  transform:rotate(2deg);
+  width: min(340px,100%);
+  aspect-ratio: 1;
+  margin: auto;
+  position: relative;
+  padding: 9px;
+  border-radius: 32px;
+  background: linear-gradient(140deg,var(--purple),var(--blue),var(--green));
+  box-shadow: 0 20px 80px rgba(99,102,241,.18);
+  transform: rotate(2deg);
 }
+
 .photo-wrap img {
-  width:100%;height:100%;object-fit:cover;
-  object-position:center 25%;border-radius:25px;
-  display:block;border:5px solid var(--bg);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  border-radius: 25px;
+  display: block;
+  border: 5px solid var(--bg);
 }
+
 .photo-label {
-  position:absolute;bottom:20px;left:-35px;
-  background:#121a2d;border:1px solid var(--border);
-  padding:12px 17px;border-radius:12px;
-  font-size:13px;box-shadow:0 10px 30px #0008;
+  position: absolute;
+  bottom: 20px;
+  left: -35px;
+  background: #121a2d;
+  border: 1px solid var(--border);
+  padding: 12px 17px;
+  border-radius: 12px;
+  font-size: 13px;
+  box-shadow: 0 10px 30px #0008;
 }
 
 /* CARDS */
+
 .card {
-  background:linear-gradient(145deg,rgba(20,29,51,.92),rgba(12,18,34,.94));
-  border:1px solid var(--border);border-radius:18px;
-  padding:25px;transition:.3s;
+  background: linear-gradient(145deg,rgba(20,29,51,.92),rgba(12,18,34,.94));
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 25px;
+  transition: .3s;
 }
+
 .card:hover {
-  transform:translateY(-6px);
-  border-color:rgba(167,139,250,.5);
-  box-shadow:0 15px 45px rgba(0,0,0,.2);
+  transform: translateY(-6px);
+  border-color: rgba(167,139,250,.5);
+  box-shadow: 0 15px 45px rgba(0,0,0,.2);
 }
-.about-grid { display:grid;grid-template-columns:1.3fr .7fr;gap:22px; }
-.about-text { color:var(--muted);font-size:15px; }
-.stats { display:grid;grid-template-columns:1fr 1fr;gap:13px; }
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.3fr .7fr;
+  gap: 22px;
+}
+
+.about-text {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+
 .stat strong {
-  display:block;font:700 27px 'Space Grotesk',sans-serif;
-  color:var(--green);
+  display: block;
+  font: 700 27px 'Space Grotesk',sans-serif;
+  color: var(--green);
 }
-.stat span { font-size:12px;color:var(--muted); }
+
+.stat span {
+  font-size: 12px;
+  color: var(--muted);
+}
 
 /* SKILLS */
+
 .skills-grid {
-  display:grid;grid-template-columns:repeat(3,1fr);gap:17px;
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 17px;
 }
+
 .skill-card h3 {
-  font:600 18px 'Space Grotesk',sans-serif;margin-bottom:16px;
+  font: 600 18px 'Space Grotesk',sans-serif;
+  margin-bottom: 16px;
 }
-.skill-list { display:flex;flex-wrap:wrap;gap:9px; }
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
 .skill {
-  padding:7px 12px;border-radius:8px;
-  background:rgba(167,139,250,.09);
-  border:1px solid rgba(167,139,250,.16);
-  color:#d8d2ff;font-size:13px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  background: rgba(167,139,250,.09);
+  border: 1px solid rgba(167,139,250,.16);
+  color: #d8d2ff;
+  font-size: 13px;
 }
 
 /* PROJECTS */
+
 .projects-grid {
-  display:grid;grid-template-columns:repeat(2,1fr);gap:20px;
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 20px;
 }
-.project-card { display:flex;flex-direction:column;min-height:270px; }
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 270px;
+}
+
 .project-top {
-  display:flex;justify-content:space-between;align-items:center;
-  margin-bottom:18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
 }
+
 .project-icon {
-  width:45px;height:45px;border-radius:12px;
-  display:grid;place-items:center;font-size:22px;
-  background:linear-gradient(135deg,rgba(167,139,250,.2),rgba(96,165,250,.15));
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  background: linear-gradient(135deg,rgba(167,139,250,.2),rgba(96,165,250,.15));
 }
+
 .project-card h3 {
-  font:600 21px 'Space Grotesk',sans-serif;margin-bottom:9px;
+  font: 600 21px 'Space Grotesk',sans-serif;
+  margin-bottom: 9px;
 }
-.project-card p { color:var(--muted);font-size:14px;flex:1; }
-.tags { display:flex;flex-wrap:wrap;gap:8px;margin:18px 0; }
+
+.project-card p {
+  color: var(--muted);
+  font-size: 14px;
+  flex: 1;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0;
+}
+
 .tags span {
-  font-size:11px;color:#a5d8ff;
-  background:rgba(96,165,250,.09);
-  padding:5px 9px;border-radius:6px;
+  font-size: 11px;
+  color: #a5d8ff;
+  background: rgba(96,165,250,.09);
+  padding: 5px 9px;
+  border-radius: 6px;
 }
-.project-links { display:flex;gap:18px;flex-wrap:wrap; }
-.project-links a { font-size:13px;font-weight:700;color:var(--green); }
-.project-links a:hover { color:var(--purple); }
+
+.project-links {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.project-links a {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--green);
+}
+
+.project-links a:hover {
+  color: var(--purple);
+}
+
+.demo-unavailable {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 7px 10px;
+  border-radius: 7px;
+}
 
 /* EXPERIENCE + EDUCATION */
-.timeline { border-left:1px solid rgba(167,139,250,.4);margin-left:8px;padding-left:27px; }
-.timeline-item { position:relative;margin-bottom:28px; }
-.timeline-item::before {
-  content:"";position:absolute;left:-34px;top:8px;
-  width:12px;height:12px;border-radius:50%;
-  background:var(--purple);box-shadow:0 0 15px var(--purple);
+
+.timeline {
+  border-left: 1px solid rgba(167,139,250,.4);
+  margin-left: 8px;
+  padding-left: 27px;
 }
-.timeline-item h3 { font:600 19px 'Space Grotesk',sans-serif; }
-.timeline-item .place { color:var(--green);font-size:14px; }
-.timeline-item .date { color:var(--muted);font-size:12px;margin:5px 0 9px; }
-.timeline-item p { color:var(--muted);font-size:14px; }
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 28px;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -34px;
+  top: 8px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--purple);
+  box-shadow: 0 0 15px var(--purple);
+}
+
+.timeline-item h3 {
+  font: 600 19px 'Space Grotesk',sans-serif;
+}
+
+.timeline-item .place {
+  color: var(--green);
+  font-size: 14px;
+}
+
+.timeline-item .date {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 5px 0 9px;
+}
+
+.timeline-item p {
+  color: var(--muted);
+  font-size: 14px;
+}
 
 /* CONTACT */
-.contact-card { text-align:center;padding:50px 25px; }
-.contact-card p { color:var(--muted);max-width:570px;margin:0 auto 25px; }
-.contact-email { color:var(--green);font-size:18px;font-weight:700; }
+
+.contact-card {
+  text-align: center;
+  padding: 50px 25px;
+}
+
+.contact-card p {
+  color: var(--muted);
+  max-width: 570px;
+  margin: 0 auto 25px;
+}
+
+.contact-email {
+  color: var(--green);
+  font-size: 18px;
+  font-weight: 700;
+}
+
 footer {
-  padding:25px 0;text-align:center;border-top:1px solid var(--border);
-  color:var(--muted);font-size:12px;
+  padding: 25px 0;
+  text-align: center;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
 }
 
 /* REVEAL ANIMATION */
-.reveal { opacity:0;transform:translateY(25px);transition:opacity .7s,transform .7s; }
-.reveal.visible { opacity:1;transform:translateY(0); }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity .7s,transform .7s;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVE */
 
 @media(max-width:800px) {
-  .hero-grid,.about-grid { grid-template-columns:1fr; }
-  .hero { padding-top:125px;text-align:center; }
-  .hero p { margin:auto; }
-  .hero-buttons,.social-links { justify-content:center; }
-  .photo-wrap { width:260px;margin:25px auto 0; }
-  .photo-label { left:-15px; }
-  .skills-grid { grid-template-columns:repeat(2,1fr); }
-}
-@media(max-width:600px) {
-  section { padding:75px 0; }
-  .menu-btn { display:block; }
-  .nav-links {
-    display:none;position:absolute;top:72px;left:0;width:100%;
-    background:#0c1222;padding:22px 5%;
-    flex-direction:column;align-items:flex-start;gap:18px;
-    border-bottom:1px solid var(--border);
+  .hero-grid,
+  .about-grid {
+    grid-template-columns: 1fr;
   }
-  .nav-links.open { display:flex; }
-  .projects-grid,.skills-grid { grid-template-columns:1fr; }
-  .hero h1 { letter-spacing:-2px; }
-  .stats { grid-template-columns:1fr 1fr; }
+
+  .hero {
+    padding-top: 125px;
+    text-align: center;
+  }
+
+  .hero p {
+    margin: auto;
+  }
+
+  .hero-buttons,
+  .social-links {
+    justify-content: center;
+  }
+
+  .photo-wrap {
+    width: 260px;
+    margin: 25px auto 0;
+  }
+
+  .photo-label {
+    left: -15px;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+
+@media(max-width:600px) {
+  section {
+    padding: 75px 0;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    width: 100%;
+    background: #0c1222;
+    padding: 22px 5%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .projects-grid,
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    letter-spacing: -2px;
+  }
+
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
 }
 </style>
 </head>
 
 <body>
+
 <header>
   <nav class="container">
     <a class="logo" href="#home">DP<span>.</span></a>
-    <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">
+      ☰
+    </button>
+
     <div class="nav-links" id="navLinks">
       <a href="#home">Home</a>
       <a href="#about">About</a>
@@ -283,40 +646,66 @@ footer {
 </header>
 
 <main>
+
+<!-- HERO -->
+
 <section class="hero" id="home">
   <div class="container hero-grid">
+
     <div class="reveal">
-      <div class="availability"><span class="dot"></span> Computer Science Engineering · 2027</div>
-      <h1>Hi, I'm<br><span class="gradient">Dharshini Priya</span></h1>
-      <h2>Software Developer <span class="gradient">|</span> AI/ML Enthusiast</h2>
+      <div class="availability">
+        <span class="dot"></span>
+        Computer Science Engineering · 2027
+      </div>
+
+      <h1>
+        Hi, I'm<br>
+        <span class="gradient">Dharshini Priya</span>
+      </h1>
+
+      <h2>
+        Software Developer <span class="gradient">|</span> AI/ML Enthusiast
+      </h2>
+
       <p>
         I am a Computer Science Engineering student passionate about building
         useful software applications and exploring Artificial Intelligence,
         Machine Learning and Cloud technologies.
       </p>
+
       <div class="hero-buttons">
         <a class="btn btn-primary" href="#projects">Explore My Work ↗</a>
-        <a class="btn btn-outline" href="./Dharshini%20PriyaS%20(1).pdf" target="_blank">View Resume ↗</a>
+        <a class="btn btn-outline" href="./Dharshini%20PriyaS%20(1).pdf" target="_blank" rel="noopener noreferrer">View Resume ↗</a>
       </div>
+
       <div class="social-links">
-        <a href="https://github.com/dharshinipriya-2006" target="_blank">GitHub ↗</a>
+        <a href="https://github.com/dharshinipriya-2006" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         <a href="mailto:dharshinipriyas2006@gmail.com">Email ↗</a>
       </div>
     </div>
+
     <div class="reveal">
       <div class="photo-wrap">
         <img src="./profile.jpg" alt="Dharshini Priya profile photo">
         <div class="photo-label">💻 Building. Learning. Growing.</div>
       </div>
     </div>
+
   </div>
 </section>
 
+<!-- ABOUT -->
+
 <section id="about">
   <div class="container">
+
     <div class="section-tag">01 / About me</div>
-    <h2 class="section-title">A little about <span class="gradient">myself</span></h2>
+    <h2 class="section-title">
+      A little about <span class="gradient">myself</span>
+    </h2>
+
     <div class="about-grid">
+
       <div class="card reveal">
         <p class="about-text">
           I am pursuing a B.E. in Computer Science and Engineering at
@@ -327,136 +716,305 @@ footer {
           solving problems and improving through hands-on projects.
         </p>
       </div>
+
       <div class="stats reveal">
-        <div class="card stat"><strong>2027</strong><span>Graduation</span></div>
-        <div class="card stat"><strong>3+</strong><span>Projects</span></div>
-        <div class="card stat"><strong>2</strong><span>Internships</span></div>
-        <div class="card stat"><strong>AI/ML</strong><span>Area of interest</span></div>
+        <div class="card stat">
+          <strong>2027</strong>
+          <span>Graduation</span>
+        </div>
+
+        <div class="card stat">
+          <strong>3+</strong>
+          <span>Projects</span>
+        </div>
+
+        <div class="card stat">
+          <strong>2</strong>
+          <span>Internships</span>
+        </div>
+
+        <div class="card stat">
+          <strong>AI/ML</strong>
+          <span>Area of interest</span>
+        </div>
       </div>
+
     </div>
   </div>
 </section>
+
+<!-- SKILLS -->
 
 <section id="skills">
   <div class="container">
+
     <div class="section-tag">02 / My capabilities</div>
-    <h2 class="section-title">Technical <span class="gradient">Skills</span></h2>
+    <h2 class="section-title">
+      Technical <span class="gradient">Skills</span>
+    </h2>
+
     <div class="skills-grid">
+
       <div class="card skill-card reveal">
         <h3>Programming</h3>
-        <div class="skill-list"><span class="skill">Python</span><span class="skill">Java</span><span class="skill">SQL</span></div>
+        <div class="skill-list">
+          <span class="skill">Python</span>
+          <span class="skill">Java</span>
+          <span class="skill">SQL</span>
+        </div>
       </div>
+
       <div class="card skill-card reveal">
         <h3>AI & Machine Learning</h3>
-        <div class="skill-list"><span class="skill">Machine Learning</span><span class="skill">Generative AI</span><span class="skill">Gemini API</span></div>
+        <div class="skill-list">
+          <span class="skill">Machine Learning</span>
+          <span class="skill">Generative AI</span>
+          <span class="skill">Gemini API</span>
+        </div>
       </div>
+
       <div class="card skill-card reveal">
         <h3>Cloud & Tools</h3>
-        <div class="skill-list"><span class="skill">Google Cloud</span><span class="skill">Git</span><span class="skill">GitHub</span><span class="skill">Streamlit</span></div>
+        <div class="skill-list">
+          <span class="skill">Google Cloud</span>
+          <span class="skill">Git</span>
+          <span class="skill">GitHub</span>
+          <span class="skill">Streamlit</span>
+        </div>
       </div>
+
     </div>
   </div>
 </section>
+
+<!-- PROJECTS -->
 
 <section id="projects">
   <div class="container">
+
     <div class="section-tag">03 / What I've built</div>
-    <h2 class="section-title">Featured <span class="gradient">Projects</span></h2>
+    <h2 class="section-title">
+      Featured <span class="gradient">Projects</span>
+    </h2>
+
     <div class="projects-grid">
 
+      <!-- PROJECT 1 -->
+
       <article class="card project-card reveal">
-        <div class="project-top"><div class="project-icon">🤖</div><span class="section-tag">01</span></div>
+        <div class="project-top">
+          <div class="project-icon">🤖</div>
+          <span class="section-tag">01</span>
+        </div>
+
         <h3>StudyMate AI</h3>
-        <p>An AI-powered study assistant designed to help students learn with an AI tutor, notes summarizer, quiz generator, flashcards and PDF question answering.</p>
-        <div class="tags"><span>Python</span><span>Streamlit</span><span>Gemini API</span><span>Generative AI</span></div>
+
+        <p>
+          An AI-powered study assistant designed to help students learn with
+          an AI tutor, notes summarizer, quiz generator, flashcards and
+          PDF question answering.
+        </p>
+
+        <div class="tags">
+          <span>Python</span>
+          <span>Streamlit</span>
+          <span>Gemini API</span>
+          <span>Generative AI</span>
+        </div>
+
         <div class="project-links">
-          <a href="https://github.com/dharshinipriya-2006/StudyMate-AI" target="_blank">GitHub ↗</a>
-          <a href="https://studymate-ai-hg7bg3dhd6krxonyd3pu42.streamlit.app/" target="_blank">Live Demo ↗</a>
+          <a href="https://github.com/dharshinipriya-2006/StudyMate-AI" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="https://studymate-ai-hg7bg3dhd6krxonyd3pu42.streamlit.app/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
         </div>
       </article>
 
+      <!-- PROJECT 2: CHENNAI HOUSE PRICE -->
+
       <article class="card project-card reveal">
-        <div class="project-top"><div class="project-icon">🏡</div><span class="section-tag">02</span></div>
+        <div class="project-top">
+          <div class="project-icon">🏡</div>
+          <span class="section-tag">02</span>
+        </div>
+
         <h3>Chennai House Price Prediction</h3>
-        <p>A machine learning application that predicts Chennai house prices using property details and a trained Random Forest Regression model.</p>
-        <div class="tags"><span>Python</span><span>Machine Learning</span><span>Random Forest</span><span>Streamlit</span></div>
+
+        <p>
+          A machine learning application that predicts Chennai house prices
+          using property details and a trained Random Forest Regression model.
+        </p>
+
+        <div class="tags">
+          <span>Python</span>
+          <span>Machine Learning</span>
+          <span>Random Forest</span>
+          <span>Streamlit</span>
+        </div>
+
         <div class="project-links">
-          <a href="https://github.com/dharshinipriya-2006/chennai-house-price-prediction" target="_blank">GitHub ↗</a>
-          <a href="https://chennai-house-price-prediction-6npqbfxustqhhy8h5hqhgo.streamlit.app/" target="_blank">Live Demo ↗</a>
+          <a href="https://github.com/dharshinipriya-2006/chennai-house-price-prediction" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+
+          <span class="demo-unavailable">
+            Demo temporarily unavailable
+          </span>
         </div>
       </article>
 
+      <!-- PROJECT 3 -->
+
       <article class="card project-card reveal">
-        <div class="project-top"><div class="project-icon">🛒</div><span class="section-tag">03</span></div>
+        <div class="project-top">
+          <div class="project-icon">🛒</div>
+          <span class="section-tag">03</span>
+        </div>
+
         <h3>CloudKart – Cloud E-commerce</h3>
-        <p>A cloud-native e-commerce web application developed to explore web development, deployment and cloud technologies.</p>
-        <div class="tags"><span>Python</span><span>Flask</span><span>Docker</span><span>Cloud</span></div>
+
+        <p>
+          A cloud-native e-commerce web application developed to explore
+          web development, deployment and cloud technologies.
+        </p>
+
+        <div class="tags">
+          <span>Python</span>
+          <span>Flask</span>
+          <span>Docker</span>
+          <span>Cloud</span>
+        </div>
+
         <div class="project-links">
-          <a href="https://github.com/dharshinipriya-2006/cloud-native-ecommerce" target="_blank">GitHub ↗</a>
-          <a href="https://cloud-native-ecommerce-ljvm.onrender.com" target="_blank">Live Demo ↗</a>
+          <a href="https://github.com/dharshinipriya-2006/cloud-native-ecommerce" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="https://cloud-native-ecommerce-ljvm.onrender.com" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
         </div>
       </article>
 
+      <!-- PROJECT 4 -->
+
       <article class="card project-card reveal">
-        <div class="project-top"><div class="project-icon">🧭</div><span class="section-tag">04</span></div>
+        <div class="project-top">
+          <div class="project-icon">🧭</div>
+          <span class="section-tag">04</span>
+        </div>
+
         <h3>Safe Navigation Assistant</h3>
-        <p>A project concept focused on supporting visually impaired users through navigation assistance and AI-based object recognition.</p>
-        <div class="tags"><span>AI</span><span>YOLO</span><span>Python</span><span>Navigation</span></div>
-        <div class="project-links"><span class="section-tag">Coming Soon</span></div>
+
+        <p>
+          A project concept focused on supporting visually impaired users
+          through navigation assistance and AI-based object recognition.
+        </p>
+
+        <div class="tags">
+          <span>AI</span>
+          <span>YOLO</span>
+          <span>Python</span>
+          <span>Navigation</span>
+        </div>
+
+        <div class="project-links">
+          <span class="section-tag">Coming Soon</span>
+        </div>
       </article>
 
     </div>
   </div>
 </section>
 
+<!-- EXPERIENCE AND EDUCATION -->
+
 <section id="experience">
   <div class="container">
+
     <div class="section-tag">04 / My journey</div>
-    <h2 class="section-title">Internship & <span class="gradient">Education</span></h2>
+    <h2 class="section-title">
+      Internship & <span class="gradient">Education</span>
+    </h2>
+
     <div class="card reveal">
+
       <div class="timeline">
+
         <div class="timeline-item">
           <h3>Machine Learning Intern</h3>
           <div class="place">El Deah Technologies</div>
           <div class="date">May 2026 – June 2026</div>
-          <p>Worked on machine learning workflows including data preprocessing, feature preparation, model training, evaluation and inference checks.</p>
+          <p>
+            Worked on machine learning workflows including data preprocessing,
+            feature preparation, model training, evaluation and inference checks.
+          </p>
         </div>
+
         <div class="timeline-item">
           <h3>Cloud Intern</h3>
           <div class="place">El Deah Technologies</div>
           <div class="date">December 2024</div>
-          <p>Gained practical exposure to Google Cloud Console and cloud-based application development.</p>
+          <p>
+            Gained practical exposure to Google Cloud Console and cloud-based
+            application development.
+          </p>
         </div>
+
         <div class="timeline-item">
           <h3>B.E. Computer Science and Engineering</h3>
           <div class="place">P.A. College of Engineering and Technology, Pollachi</div>
           <div class="date">2023 – 2027</div>
-          <p>Undergraduate student building skills in software development, AI/ML and cloud technologies.</p>
+          <p>
+            Undergraduate student building skills in software development,
+            AI/ML and cloud technologies.
+          </p>
         </div>
+
       </div>
     </div>
   </div>
 </section>
+
+<!-- CONTACT -->
 
 <section id="contact">
   <div class="container">
+
     <div class="section-tag">05 / Get in touch</div>
-    <h2 class="section-title">Let's connect <span class="gradient">together</span></h2>
+    <h2 class="section-title">
+      Let's connect <span class="gradient">together</span>
+    </h2>
+
     <div class="card contact-card reveal">
-      <h3 style="font:700 26px 'Space Grotesk';margin-bottom:12px;">Have an opportunity or idea?</h3>
-      <p>I am interested in learning opportunities, internships and entry-level roles in software development, AI/ML and cloud technologies.</p>
-      <a class="contact-email" href="mailto:dharshinipriyas2006@gmail.com">dharshinipriyas2006@gmail.com</a>
+
+      <h3 style="font:700 26px 'Space Grotesk';margin-bottom:12px;">
+        Have an opportunity or idea?
+      </h3>
+
+      <p>
+        I am interested in learning opportunities, internships and entry-level
+        roles in software development, AI/ML and cloud technologies.
+      </p>
+
+      <a class="contact-email" href="mailto:dharshinipriyas2006@gmail.com">
+        dharshinipriyas2006@gmail.com
+      </a>
+
       <div class="hero-buttons" style="justify-content:center;">
-        <a class="btn btn-primary" href="mailto:dharshinipriyas2006@gmail.com">Send me an email ↗</a>
-        <a class="btn btn-outline" href="https://github.com/dharshinipriya-2006" target="_blank">Visit GitHub ↗</a>
+        <a class="btn btn-primary" href="mailto:dharshinipriyas2006@gmail.com">
+          Send me an email ↗
+        </a>
+
+        <a class="btn btn-outline"
+           href="https://github.com/dharshinipriya-2006"
+           target="_blank"
+           rel="noopener noreferrer">
+          Visit GitHub ↗
+        </a>
       </div>
+
     </div>
   </div>
 </section>
+
 </main>
 
 <footer>
-  <div class="container">Designed & built by Dharshini Priya · © 2026</div>
+  <div class="container">
+    Designed & built by Dharshini Priya · © 2026
+  </div>
 </footer>
 
 <script>
@@ -465,13 +1023,18 @@ const navLinks = document.getElementById("navLinks");
 
 menuBtn.addEventListener("click", () => {
   navLinks.classList.toggle("open");
-  menuBtn.textContent = navLinks.classList.contains("open") ? "✕" : "☰";
+
+  const isOpen = navLinks.classList.contains("open");
+
+  menuBtn.textContent = isOpen ? "✕" : "☰";
+  menuBtn.setAttribute("aria-expanded", isOpen);
 });
 
 document.querySelectorAll(".nav-links a").forEach(link => {
   link.addEventListener("click", () => {
     navLinks.classList.remove("open");
     menuBtn.textContent = "☰";
+    menuBtn.setAttribute("aria-expanded", "false");
   });
 });
 
@@ -482,9 +1045,14 @@ const observer = new IntersectionObserver(entries => {
       observer.unobserve(entry.target);
     }
   });
-}, { threshold: 0.12 });
+}, {
+  threshold: 0.12
+});
 
-document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+document.querySelectorAll(".reveal").forEach(el => {
+  observer.observe(el);
+});
 </script>
+
 </body>
 </html>
