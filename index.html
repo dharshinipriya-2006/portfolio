@@ -2,1199 +2,443 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Dharshini Priya | Computer Science Engineering Student | Software Development and AI/ML">
-  <title>Dharshini Priya | Software Developer Portfolio</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --bg: #f7f9f8;
-      --white: #ffffff;
-      --dark: #14231f;
-      --green: #087f5b;
-      --green-light: #e5f5ee;
-      --text: #26332f;
-      --muted: #718079;
-      --border: #e4ebe7;
-      --shadow: 0 12px 35px rgba(25, 55, 43, .07);
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: "DM Sans", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    button, a {
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .container {
-      width: min(1120px, 90%);
-      margin: auto;
-    }
-
-    /* NAVIGATION */
-
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(255,255,255,.93);
-      backdrop-filter: blur(15px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-inner {
-      min-height: 75px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .logo {
-      font-family: "Manrope", sans-serif;
-      font-size: 25px;
-      font-weight: 800;
-      color: var(--green);
-      letter-spacing: -1px;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 27px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      font-size: 13px;
-      font-weight: 600;
-      color: #68766f;
-      transition: .25s;
-    }
-
-    .nav-links a:hover {
-      color: var(--green);
-    }
-
-    .nav-contact {
-      padding: 10px 18px;
-      background: var(--dark);
-      color: white !important;
-      border-radius: 7px;
-    }
-
-    /* HERO */
-
-    .hero {
-      padding: 105px 0 95px;
-      background:
-        radial-gradient(circle at 85% 20%, #e0f3e9 0, transparent 30%),
-        var(--bg);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.35fr .8fr;
-      gap: 70px;
-      align-items: center;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      color: var(--green);
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: .5px;
-      margin-bottom: 25px;
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      background: #19a974;
-      border-radius: 50%;
-      box-shadow: 0 0 0 5px #d9f2e5;
-    }
-
-    .hero h1 {
-      font-family: "Manrope", sans-serif;
-      font-size: clamp(42px, 6vw, 69px);
-      line-height: 1.12;
-      letter-spacing: -3px;
-      color: var(--dark);
-      margin-bottom: 17px;
-    }
-
-    .hero h1 span {
-      color: var(--green);
-    }
-
-    .hero-subtitle {
-      font-size: clamp(17px, 2.2vw, 21px);
-      font-weight: 600;
-      color: #56675f;
-      margin-bottom: 20px;
-    }
-
-    .hero-description {
-      max-width: 570px;
-      color: var(--muted);
-      font-size: 15px;
-      margin-bottom: 30px;
-    }
-
-    .hero-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 20px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      transition: .25s;
-      border: 1px solid transparent;
-    }
-
-    .btn:hover {
-      transform: translateY(-3px);
-    }
-
-    .btn-primary {
-      background: var(--green);
-      color: white;
-    }
-
-    .btn-primary:hover {
-      background: #066b4d;
-    }
-
-    .btn-secondary {
-      background: white;
-      color: var(--dark);
-      border-color: var(--border);
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--green);
-      color: var(--green);
-    }
-
-    .hero-image-area {
-      display: flex;
-      justify-content: center;
-      position: relative;
-    }
-
-    .photo-card {
-      width: 320px;
-      height: 380px;
-      padding: 10px;
-      background: white;
-      border-radius: 20px;
-      box-shadow: var(--shadow);
-      transform: rotate(2deg);
-      border: 1px solid var(--border);
-    }
-
-    .photo-card img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 25%;
-      border-radius: 14px;
-    }
-
-    .photo-label {
-      position: absolute;
-      bottom: 18px;
-      left: 0;
-      background: var(--dark);
-      color: white;
-      padding: 12px 18px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 600;
-      box-shadow: var(--shadow);
-    }
-
-    /* GENERAL SECTIONS */
-
-    section.content-section {
-      padding: 85px 0;
-      scroll-margin-top: 75px;
-    }
-
-    .section-heading {
-      margin-bottom: 38px;
-    }
-
-    .section-heading .small-label {
-      color: var(--green);
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-    }
-
-    .section-heading h2 {
-      font-family: "Manrope", sans-serif;
-      font-size: clamp(29px, 4vw, 38px);
-      color: var(--dark);
-      letter-spacing: -1.2px;
-      margin-top: 8px;
-    }
-
-    .section-heading p {
-      color: var(--muted);
-      margin-top: 8px;
-      font-size: 14px;
-    }
-
-    /* ABOUT */
-
-    .about-section {
-      background: white;
-    }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.1fr .9fr;
-      gap: 45px;
-      align-items: start;
-    }
-
-    .about-text p {
-      color: var(--muted);
-      font-size: 15px;
-      margin-bottom: 16px;
-    }
-
-    .about-highlight {
-      background: var(--green-light);
-      border-left: 4px solid var(--green);
-      padding: 25px;
-      border-radius: 8px;
-    }
-
-    .about-highlight h3 {
-      font-family: "Manrope", sans-serif;
-      color: var(--dark);
-      margin-bottom: 10px;
-      font-size: 18px;
-    }
-
-    .about-highlight p {
-      font-size: 14px;
-      color: #50675d;
-    }
-
-    /* SKILLS */
-
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    .skill-card {
-      padding: 25px;
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      transition: .25s;
-    }
-
-    .skill-card:hover {
-      transform: translateY(-5px);
-      box-shadow: var(--shadow);
-      border-color: #b8dfcd;
-    }
-
-    .skill-icon {
-      width: 43px;
-      height: 43px;
-      display: grid;
-      place-items: center;
-      border-radius: 10px;
-      background: var(--green-light);
-      color: var(--green);
-      font-size: 20px;
-      margin-bottom: 17px;
-    }
-
-    .skill-card h3 {
-      font-family: "Manrope", sans-serif;
-      color: var(--dark);
-      font-size: 17px;
-      margin-bottom: 15px;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .tags span {
-      background: #f2f6f3;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 6px 10px;
-      font-size: 12px;
-      color: #53635b;
-    }
-
-    /* PROJECTS */
-
-    .projects-section {
-      background: white;
-    }
-
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 23px;
-    }
-
-    .project-card {
-      display: flex;
-      flex-direction: column;
-      background: #fbfdfb;
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 27px;
-      transition: .25s;
-      min-height: 310px;
-    }
-
-    .project-card:hover {
-      border-color: #a8d8c1;
-      box-shadow: var(--shadow);
-      transform: translateY(-5px);
-    }
-
-    .project-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 20px;
-    }
-
-    .project-index {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--green);
-      letter-spacing: 1px;
-    }
-
-    .project-symbol {
-      width: 40px;
-      height: 40px;
-      display: grid;
-      place-items: center;
-      border-radius: 9px;
-      background: var(--green-light);
-      color: var(--green);
-      font-size: 18px;
-    }
-
-    .project-card h3 {
-      font-family: "Manrope", sans-serif;
-      font-size: 20px;
-      color: var(--dark);
-      margin-bottom: 11px;
-    }
-
-    .project-card p {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.8;
-      margin-bottom: 18px;
-    }
-
-    .project-card .tags {
-      margin-bottom: 23px;
-    }
-
-    .project-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: auto;
-    }
-
-    .project-links a {
-      display: inline-flex;
-      padding: 9px 14px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 700;
-      transition: .2s;
-    }
-
-    .project-github {
-      background: var(--dark);
-      color: white;
-    }
-
-    .project-demo {
-      background: var(--green-light);
-      color: var(--green);
-    }
-
-    .project-links a:hover {
-      opacity: .8;
-      transform: translateY(-2px);
-    }
-
-    .coming-soon {
-      font-size: 12px;
-      color: var(--muted);
-      border: 1px dashed #c7d2cb;
-      padding: 8px 12px;
-      border-radius: 6px;
-    }
-
-    /* EXPERIENCE */
-
-    .experience-list {
-      display: grid;
-      gap: 18px;
-    }
-
-    .experience-card {
-      display: grid;
-      grid-template-columns: 200px 1fr;
-      gap: 25px;
-      padding: 27px;
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-    }
-
-    .experience-date {
-      color: var(--green);
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .experience-card h3 {
-      font-family: "Manrope", sans-serif;
-      color: var(--dark);
-      font-size: 18px;
-      margin-bottom: 5px;
-    }
-
-    .company {
-      font-size: 13px;
-      color: var(--green);
-      font-weight: 600;
-      margin-bottom: 10px;
-    }
-
-    .experience-card p {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    /* EDUCATION */
-
-    .education-section {
-      background: white;
-    }
-
-    .education-card {
-      background: var(--dark);
-      color: white;
-      border-radius: 13px;
-      padding: 32px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .education-card h3 {
-      font-family: "Manrope", sans-serif;
-      font-size: 20px;
-      margin-bottom: 8px;
-    }
-
-    .education-card p {
-      color: #c0cec6;
-      font-size: 14px;
-    }
-
-    .education-year {
-      color: #8de1ba;
-      font-weight: 700;
-      font-size: 14px;
-      white-space: nowrap;
-    }
-
-    /* CONTACT */
-
-    .contact-section {
-      background: var(--bg);
-    }
-
-    .contact-box {
-      background: var(--dark);
-      color: white;
-      padding: 55px 35px;
-      text-align: center;
-      border-radius: 16px;
-    }
-
-    .contact-box h2 {
-      font-family: "Manrope", sans-serif;
-      font-size: clamp(28px, 4vw, 39px);
-      margin-bottom: 12px;
-    }
-
-    .contact-box p {
-      color: #bdccc4;
-      font-size: 14px;
-      max-width: 540px;
-      margin: 0 auto 20px;
-    }
-
-    .email-link {
-      color: #8de1ba;
-      display: inline-block;
-      font-weight: 600;
-      margin-bottom: 25px;
-      overflow-wrap: anywhere;
-    }
-
-    .contact-buttons {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .contact-buttons .btn-secondary {
-      background: transparent;
-      border-color: #53675c;
-      color: white;
-    }
-
-    .contact-buttons .btn-secondary:hover {
-      border-color: #8de1ba;
-      color: #8de1ba;
-    }
-
-    /* FOOTER */
-
-    footer {
-      background: #101b17;
-      color: #9eafa5;
-      padding: 23px 0;
-      text-align: center;
-      font-size: 12px;
-    }
-
-    footer span {
-      color: #8de1ba;
-    }
-
-    /* REVEAL ANIMATION */
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity .65s ease, transform .65s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* RESPONSIVE */
-
-    @media(max-width: 850px) {
-      .hero-grid {
-        gap: 35px;
-        grid-template-columns: 1fr .8fr;
-      }
-
-      .photo-card {
-        width: 260px;
-        height: 330px;
-      }
-
-      .nav-links {
-        gap: 13px;
-      }
-
-      .nav-links a {
-        font-size: 12px;
-      }
-
-      .about-grid {
-        gap: 25px;
-      }
-    }
-
-    @media(max-width: 650px) {
-      .nav-inner {
-        flex-direction: column;
-        padding: 13px 0;
-      }
-
-      .nav-links {
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 11px 16px;
-      }
-
-      .nav-contact {
-        padding: 0 !important;
-        background: transparent !important;
-        color: var(--green) !important;
-      }
-
-      .hero {
-        padding: 65px 0;
-      }
-
-      .hero-grid {
-        grid-template-columns: 1fr;
-        text-align: center;
-      }
-
-      .hero-image-area {
-        grid-row: 1;
-        margin-bottom: 15px;
-      }
-
-      .photo-card {
-        width: 235px;
-        height: 280px;
-      }
-
-      .hero-description {
-        margin-left: auto;
-        margin-right: auto;
-      }
-
-      .hero-buttons {
-        justify-content: center;
-      }
-
-      .about-grid,
-      .skills-grid,
-      .projects-grid {
-        grid-template-columns: 1fr;
-      }
-
-      section.content-section {
-        padding: 65px 0;
-      }
-
-      .experience-card {
-        grid-template-columns: 1fr;
-        gap: 9px;
-      }
-
-      .education-card {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .contact-box {
-        padding: 38px 20px;
-      }
-    }
-
-    @media(prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        animation: none !important;
-        transition: none !important;
-      }
-
-      .reveal {
-        opacity: 1;
-        transform: none;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dharshini Priya | Developer Portfolio</title>
+<meta name="description" content="Dharshini Priya - Computer Science Engineering student, Software Developer and AI/ML enthusiast.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #080b18;
+  --panel: rgba(255,255,255,.065);
+  --border: rgba(255,255,255,.13);
+  --text: #f4f4ff;
+  --muted: #a6abc2;
+  --purple: #a78bfa;
+  --blue: #60a5fa;
+  --cyan: #67e8f9;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; scroll-behavior:smooth; }
+
+body {
+  background:
+    radial-gradient(ellipse at 10% 10%, rgba(124,58,237,.19), transparent 38%),
+    radial-gradient(ellipse at 90% 35%, rgba(37,99,235,.15), transparent 38%),
+    var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  line-height:1.7;
+  overflow-x:hidden;
+}
+
+a { color:inherit; text-decoration:none; }
+
+.container { width:min(1120px,90%); margin:auto; }
+
+nav {
+  position:fixed; top:16px; left:50%; transform:translateX(-50%);
+  width:min(1100px,92%); z-index:100;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:13px 24px;
+  background:rgba(12,15,34,.78);
+  backdrop-filter:blur(20px);
+  border:1px solid var(--border);
+  border-radius:18px;
+}
+
+.logo { font-family:'Space Grotesk'; font-size:21px; font-weight:700; }
+.logo span { color:var(--purple); }
+
+.nav-links { display:flex; gap:24px; list-style:none; }
+.nav-links a { color:var(--muted); font-size:13px; transition:.3s; }
+.nav-links a:hover { color:var(--cyan); }
+
+.menu-btn {
+  display:none; background:none; border:0; color:white;
+  font-size:25px; cursor:pointer;
+}
+
+.hero {
+  min-height:100vh; display:flex; align-items:center;
+  padding:130px 0 70px;
+}
+
+.hero-content {
+  display:grid; grid-template-columns:1.25fr .75fr;
+  gap:65px; align-items:center;
+}
+
+.eyebrow {
+  display:inline-block; padding:7px 15px;
+  border:1px solid rgba(167,139,250,.35);
+  background:rgba(167,139,250,.09);
+  color:#c4b5fd; border-radius:30px;
+  font-size:13px; margin-bottom:22px;
+}
+
+h1,h2,h3 { font-family:'Space Grotesk',sans-serif; line-height:1.2; }
+
+.hero h1 { font-size:clamp(42px,6vw,70px); letter-spacing:-2px; }
+.gradient-text {
+  background:linear-gradient(90deg,#c4b5fd,#60a5fa,#67e8f9);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+
+.hero h2 { font-size:22px; color:#c5c8dc; margin:14px 0; }
+.hero p { max-width:590px; color:var(--muted); margin:18px 0 28px; }
+
+.buttons { display:flex; flex-wrap:wrap; gap:13px; }
+
+.btn {
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:12px 21px; border-radius:12px; font-weight:600;
+  font-size:14px; transition:.3s; border:1px solid var(--border);
+}
+.btn-primary {
+  color:#080b18; border:0;
+  background:linear-gradient(110deg,#c4b5fd,#67e8f9);
+}
+.btn:hover { transform:translateY(-4px); box-shadow:0 10px 30px rgba(96,165,250,.15); }
+.btn-outline { background:var(--panel); }
+
+.photo-wrap {
+  width:min(340px,100%); aspect-ratio:1;
+  margin:auto; padding:10px; border-radius:35px;
+  background:linear-gradient(135deg,#a78bfa,#60a5fa,#67e8f9);
+  box-shadow:0 0 70px rgba(139,92,246,.2);
+  transform:rotate(3deg);
+}
+.photo-wrap img {
+  width:100%; height:100%; object-fit:cover;
+  object-position:center 25%; border-radius:28px;
+  border:5px solid var(--bg); display:block;
+}
+
+section { padding:90px 0; }
+
+.section-heading { text-align:center; margin-bottom:48px; }
+.section-heading .small { color:var(--purple); font-size:13px; letter-spacing:2px; text-transform:uppercase; }
+.section-heading h2 { font-size:clamp(30px,4vw,43px); margin-top:8px; }
+.section-heading p { color:var(--muted); margin-top:10px; }
+
+.glass {
+  background:var(--panel);
+  border:1px solid var(--border);
+  backdrop-filter:blur(18px);
+  border-radius:22px;
+  box-shadow:0 12px 40px rgba(0,0,0,.12);
+}
+
+.about-card { padding:32px; max-width:850px; margin:auto; }
+.about-card p { color:var(--muted); }
+
+.skills-grid {
+  display:grid; grid-template-columns:repeat(4,1fr); gap:16px;
+}
+.skill {
+  padding:20px; text-align:center; transition:.3s;
+}
+.skill:hover { transform:translateY(-6px); border-color:rgba(167,139,250,.6); }
+.skill strong { display:block; font-size:15px; }
+.skill span { color:var(--muted); font-size:12px; }
+
+.projects-grid {
+  display:grid; grid-template-columns:repeat(2,1fr); gap:22px;
+}
+.project-card { padding:27px; transition:.3s; display:flex; flex-direction:column; }
+.project-card:hover { transform:translateY(-7px); border-color:rgba(96,165,250,.55); }
+.project-number { color:var(--purple); font-size:13px; margin-bottom:14px; }
+.project-card h3 { font-size:22px; margin-bottom:12px; }
+.project-card p { color:var(--muted); font-size:14px; flex:1; }
+.tags { display:flex; flex-wrap:wrap; gap:8px; margin:18px 0; }
+.tags span {
+  font-size:11px; padding:5px 10px; border-radius:20px;
+  background:rgba(167,139,250,.1); color:#c4b5fd;
+  border:1px solid rgba(167,139,250,.18);
+}
+.project-links { display:flex; gap:17px; flex-wrap:wrap; margin-top:5px; }
+.project-links a { font-size:13px; color:var(--cyan); font-weight:600; }
+.project-links a:hover { color:white; }
+
+.timeline { max-width:780px; margin:auto; display:grid; gap:18px; }
+.timeline-card { padding:25px 28px; }
+.timeline-card h3 { font-size:19px; }
+.timeline-card .company { color:var(--purple); font-size:14px; margin:6px 0; }
+.timeline-card p { color:var(--muted); font-size:14px; }
+
+.education-card { max-width:780px; margin:auto; padding:28px; }
+.education-card h3 { font-size:21px; }
+.education-card p { color:var(--muted); margin-top:7px; }
+
+.contact-card { max-width:760px; margin:auto; padding:35px; text-align:center; }
+.contact-card p { color:var(--muted); margin:15px 0 25px; }
+.contact-links { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; }
+
+footer {
+  text-align:center; padding:28px 15px;
+  color:var(--muted); border-top:1px solid var(--border);
+  font-size:13px;
+}
+
+.reveal { opacity:0; transform:translateY(25px); transition:opacity .7s,transform .7s; }
+.reveal.show { opacity:1; transform:translateY(0); }
+
+@media(max-width:800px) {
+  .hero-content { grid-template-columns:1fr; text-align:center; gap:40px; }
+  .hero p { margin-left:auto; margin-right:auto; }
+  .buttons { justify-content:center; }
+  .photo-wrap { width:260px; grid-row:1; }
+  .skills-grid { grid-template-columns:repeat(2,1fr); }
+  .nav-links {
+    display:none; position:absolute; top:62px; left:0; right:0;
+    padding:20px; background:#11152b; border:1px solid var(--border);
+    border-radius:16px; flex-direction:column; gap:15px;
+  }
+  .nav-links.open { display:flex; }
+  .menu-btn { display:block; }
+}
+
+@media(max-width:560px) {
+  section { padding:70px 0; }
+  .projects-grid { grid-template-columns:1fr; }
+  .hero h1 { font-size:43px; }
+  .about-card,.project-card,.contact-card { padding:23px; }
+  nav { padding:12px 17px; }
+}
+</style>
 </head>
 
 <body>
 
-  <!-- NAVIGATION -->
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a class="logo" href="#home">DP.</a>
+<nav>
+  <a href="#home" class="logo">DP<span>.</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Internships</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+</nav>
 
-      <nav aria-label="Main navigation">
-        <ul class="nav-links">
-          <li><a href="#home">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#education">Education</a></li>
-          <li><a class="nav-contact" href="#contact">Contact</a></li>
-        </ul>
-      </nav>
+<main>
+<section class="hero" id="home">
+  <div class="container hero-content">
+    <div>
+      <span class="eyebrow">✦ Computer Science Engineering · 2027</span>
+      <h1>Hello, I'm<br><span class="gradient-text">Dharshini Priya</span></h1>
+      <h2>Software Developer & AI/ML Enthusiast</h2>
+      <p>
+        I am a Computer Science Engineering student passionate about
+        building software applications and exploring Artificial Intelligence,
+        Machine Learning and Cloud Computing.
+      </p>
+      <div class="buttons">
+        <a class="btn btn-primary" href="#projects">Explore Projects ↗</a>
+        <a class="btn btn-outline" href="./Dharshini%20PriyaS%20(1).pdf" target="_blank">View Resume ↗</a>
+      </div>
     </div>
-  </header>
-
-  <main>
-
-    <!-- HERO -->
-    <section class="hero" id="home">
-      <div class="container hero-grid">
-
-        <div>
-          <div class="eyebrow">
-            <span class="status-dot"></span>
-            COMPUTER SCIENCE ENGINEERING · 2027
-          </div>
-
-          <h1>
-            Hello, I'm<br>
-            <span>Dharshini Priya.</span>
-          </h1>
-
-          <div class="hero-subtitle">
-            Software Developer & AI/ML Enthusiast
-          </div>
-
-          <p class="hero-description">
-            I am a Computer Science Engineering student interested in
-            software development, Artificial Intelligence and cloud
-            technologies. I enjoy building practical applications,
-            solving problems and learning new technologies.
-          </p>
-
-          <div class="hero-buttons">
-            <a class="btn btn-primary" href="#projects">Explore My Work ↗</a>
-
-            <a class="btn btn-secondary"
-               href="./Dharshini%20PriyaS%20(1).pdf"
-               target="_blank"
-               rel="noopener">
-              View Resume ↗
-            </a>
-
-            <a class="btn btn-secondary" href="#contact">Contact Me</a>
-          </div>
-        </div>
-
-        <div class="hero-image-area">
-          <div class="photo-card">
-            <img src="profile.jpg" alt="Dharshini Priya">
-          </div>
-          <div class="photo-label">Computer Science Student</div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ABOUT -->
-    <section class="content-section about-section" id="about">
-      <div class="container reveal">
-
-        <div class="section-heading">
-          <div class="small-label">INTRODUCTION</div>
-          <h2>About Me</h2>
-          <p>My background, interests and professional goals.</p>
-        </div>
-
-        <div class="about-grid">
-          <div class="about-text">
-            <p>
-              I am pursuing a Bachelor of Engineering in Computer Science
-              and Engineering at P.A. College of Engineering and Technology,
-              Pollachi.
-            </p>
-
-            <p>
-              My technical interests include Python programming, machine
-              learning, Generative AI, cloud computing and software
-              development. I have worked on projects involving AI-powered
-              learning tools, house price prediction and cloud-based
-              applications.
-            </p>
-
-            <p>
-              I am a quick learner who enjoys adapting to new technologies,
-              solving problems and collaborating with others. I am looking
-              forward to opportunities where I can apply my skills and
-              continue growing as a software professional.
-            </p>
-          </div>
-
-          <div class="about-highlight">
-            <h3>My Career Focus</h3>
-            <p>
-              Software Development<br>
-              Artificial Intelligence & Machine Learning<br>
-              Cloud Computing
-            </p>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- SKILLS -->
-    <section class="content-section" id="skills">
-      <div class="container reveal">
-
-        <div class="section-heading">
-          <div class="small-label">WHAT I WORK WITH</div>
-          <h2>Technical Skills</h2>
-          <p>Programming languages, technologies and development tools.</p>
-        </div>
-
-        <div class="skills-grid">
-
-          <div class="skill-card">
-            <div class="skill-icon">⌨</div>
-            <h3>Programming</h3>
-            <div class="tags">
-              <span>Python</span>
-              <span>Java</span>
-              <span>SQL</span>
-            </div>
-          </div>
-
-          <div class="skill-card">
-            <div class="skill-icon">✧</div>
-            <h3>AI & Machine Learning</h3>
-            <div class="tags">
-              <span>Machine Learning</span>
-              <span>Generative AI</span>
-              <span>Gemini API</span>
-            </div>
-          </div>
-
-          <div class="skill-card">
-            <div class="skill-icon">☁</div>
-            <h3>Cloud & Development Tools</h3>
-            <div class="tags">
-              <span>Google Cloud</span>
-              <span>Git</span>
-              <span>GitHub</span>
-              <span>Streamlit</span>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section class="content-section projects-section" id="projects">
-      <div class="container reveal">
-
-        <div class="section-heading">
-          <div class="small-label">SELECTED WORK</div>
-          <h2>Featured Projects</h2>
-          <p>Practical applications built using different technologies.</p>
-        </div>
-
-        <div class="projects-grid">
-
-          <article class="project-card">
-            <div class="project-top">
-              <span class="project-index">01 / AI APPLICATION</span>
-              <span class="project-symbol">✧</span>
-            </div>
-
-            <h3>StudyMate AI</h3>
-
-            <p>
-              An AI-powered study assistant that supports students with
-              AI tutoring, notes summarization, quiz generation, flashcards,
-              PDF question answering, internet search and coding assistance.
-            </p>
-
-            <div class="tags">
-              <span>Python</span>
-              <span>Streamlit</span>
-              <span>Gemini API</span>
-              <span>Generative AI</span>
-            </div>
-
-            <div class="project-links">
-              <a class="project-github"
-                 href="https://github.com/dharshinipriya-2006/StudyMate-AI"
-                 target="_blank" rel="noopener">GitHub ↗</a>
-
-              <a class="project-demo"
-                 href="https://studymate-ai-hg7bg3dhd6krxonyd3pu42.streamlit.app/"
-                 target="_blank" rel="noopener">Live Demo ↗</a>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-top">
-              <span class="project-index">02 / MACHINE LEARNING</span>
-              <span class="project-symbol">⌂</span>
-            </div>
-
-            <h3>Chennai House Price Prediction</h3>
-
-            <p>
-              A machine learning application that estimates Chennai
-              property prices using property-related features and a
-              trained Random Forest regression model.
-            </p>
-
-            <div class="tags">
-              <span>Python</span>
-              <span>Random Forest</span>
-              <span>Scikit-learn</span>
-              <span>Streamlit</span>
-            </div>
-
-            <div class="project-links">
-              <a class="project-github"
-                 href="https://github.com/dharshinipriya-2006/chennai-house-price-prediction"
-                 target="_blank" rel="noopener">GitHub ↗</a>
-
-              <a class="project-demo"
-                 href="https://chennai-house-price-prediction-6npqbfxustqhhy8h5hqhgo.streamlit.app/"
-                 target="_blank" rel="noopener">Live Demo ↗</a>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-top">
-              <span class="project-index">03 / CLOUD APPLICATION</span>
-              <span class="project-symbol">☁</span>
-            </div>
-
-            <h3>CloudKart – E-commerce</h3>
-
-            <p>
-              A cloud-native e-commerce application developed with a Flask
-              backend and containerization, featuring product browsing
-              and shopping cart functionality.
-            </p>
-
-            <div class="tags">
-              <span>Python</span>
-              <span>Flask</span>
-              <span>Docker</span>
-              <span>Google Cloud</span>
-            </div>
-
-            <div class="project-links">
-              <a class="project-github"
-                 href="https://github.com/dharshinipriya-2006/cloud-native-ecommerce"
-                 target="_blank" rel="noopener">GitHub ↗</a>
-
-              <a class="project-demo"
-                 href="https://cloud-native-ecommerce-ljvm.onrender.com"
-                 target="_blank" rel="noopener">Live Demo ↗</a>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-top">
-              <span class="project-index">04 / COMPUTER VISION</span>
-              <span class="project-symbol">◎</span>
-            </div>
-
-            <h3>Safe Navigation Assistant</h3>
-
-            <p>
-              An assistive navigation concept focused on helping visually
-              impaired users understand their surroundings through
-              computer vision and voice-based interaction.
-            </p>
-
-            <div class="tags">
-              <span>Python</span>
-              <span>YOLOv8</span>
-              <span>Computer Vision</span>
-              <span>FastAPI</span>
-            </div>
-
-            <div class="project-links">
-              <span class="coming-soon">Project details coming soon</span>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- EXPERIENCE -->
-    <section class="content-section" id="experience">
-      <div class="container reveal">
-
-        <div class="section-heading">
-          <div class="small-label">PROFESSIONAL JOURNEY</div>
-          <h2>Internship Experience</h2>
-          <p>Practical exposure and technical learning.</p>
-        </div>
-
-        <div class="experience-list">
-
-          <div class="experience-card">
-            <div class="experience-date">May 2026 – June 2026</div>
-
-            <div>
-              <h3>Machine Learning Intern</h3>
-              <div class="company">El Deah Technologies</div>
-
-              <p>
-                Worked on machine learning workflows, including data
-                cleaning, missing-value handling, feature preparation,
-                regression model tuning, validation and model serialization.
-              </p>
-            </div>
-          </div>
-
-          <div class="experience-card">
-            <div class="experience-date">December 2024</div>
-
-            <div>
-              <h3>Cloud Intern</h3>
-              <div class="company">El Deah Technologies</div>
-
-              <p>
-                Gained practical exposure to Google Cloud Console and
-                worked on a cloud-native e-commerce website project.
-              </p>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- EDUCATION -->
-    <section class="content-section education-section" id="education">
-      <div class="container reveal">
-
-        <div class="section-heading">
-          <div class="small-label">ACADEMIC BACKGROUND</div>
-          <h2>Education</h2>
-          <p>My academic qualification.</p>
-        </div>
-
-        <div class="education-card">
-          <div>
-            <h3>B.E. Computer Science and Engineering</h3>
-            <p>P.A. College of Engineering and Technology, Pollachi</p>
-          </div>
-
-          <div class="education-year">2023 – 2027</div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="content-section contact-section" id="contact">
-      <div class="container reveal">
-
-        <div class="contact-box">
-          <div class="small-label" style="color:#8de1ba;">
-            LET'S CONNECT
-          </div>
-
-          <h2>Have an opportunity?</h2>
-
-          <p>
-            I am interested in software development, cloud computing
-            and AI/ML internship and entry-level opportunities.
-            Feel free to connect with me.
-          </p>
-
-          <a class="email-link"
-             href="mailto:dharshinipriyas2006@gmail.com">
-            dharshinipriyas2006@gmail.com
-          </a>
-
-          <div class="contact-buttons">
-            <a class="btn btn-primary"
-               href="mailto:dharshinipriyas2006@gmail.com">
-              Send an Email ↗
-            </a>
-
-            <a class="btn btn-secondary"
-               href="https://github.com/dharshinipriya-2006"
-               target="_blank" rel="noopener">
-              GitHub Profile ↗
-            </a>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    <div class="container">
-      Designed and developed by <span>Dharshini Priya</span> · © 2026
+    <div class="photo-wrap">
+      <img src="./profile.jpg" alt="Dharshini Priya">
     </div>
-  </footer>
+  </div>
+</section>
 
-  <!-- SCROLL ANIMATION -->
-  <script>
-    const elements = document.querySelectorAll(".reveal");
+<section id="about">
+  <div class="container">
+    <div class="section-heading">
+      <span class="small">Get to know me</span>
+      <h2>About Me</h2>
+      <p>A little introduction</p>
+    </div>
+    <div class="glass about-card reveal">
+      <p>
+        I am pursuing a Bachelor of Engineering in Computer Science and
+        Engineering at P.A. College of Engineering and Technology, Pollachi.
+        I enjoy learning new technologies and applying my knowledge through
+        practical projects. My interests include Python development,
+        Machine Learning, Generative AI and Cloud Computing. I am looking
+        forward to opportunities where I can learn, contribute and grow
+        as a software professional.
+      </p>
+    </div>
+  </div>
+</section>
 
-    if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.10 });
+<section id="skills">
+  <div class="container">
+    <div class="section-heading">
+      <span class="small">What I work with</span>
+      <h2>Technical Skills</h2>
+      <p>Technologies and tools I have been learning and using</p>
+    </div>
+    <div class="skills-grid">
+      <div class="glass skill reveal"><strong>Python</strong><span>Programming</span></div>
+      <div class="glass skill reveal"><strong>Java</strong><span>Programming</span></div>
+      <div class="glass skill reveal"><strong>SQL</strong><span>Database</span></div>
+      <div class="glass skill reveal"><strong>Machine Learning</strong><span>AI / ML</span></div>
+      <div class="glass skill reveal"><strong>Generative AI</strong><span>AI Applications</span></div>
+      <div class="glass skill reveal"><strong>Gemini API</strong><span>AI Integration</span></div>
+      <div class="glass skill reveal"><strong>Google Cloud</strong><span>Cloud Platform</span></div>
+      <div class="glass skill reveal"><strong>Git & GitHub</strong><span>Version Control</span></div>
+      <div class="glass skill reveal"><strong>Streamlit</strong><span>Web Applications</span></div>
+      <div class="glass skill reveal"><strong>Scikit-learn</strong><span>ML Library</span></div>
+      <div class="glass skill reveal"><strong>Pandas</strong><span>Data Handling</span></div>
+      <div class="glass skill reveal"><strong>HTML & CSS</strong><span>Web Development</span></div>
+    </div>
+  </div>
+</section>
 
-      elements.forEach((element) => observer.observe(element));
-    } else {
-      elements.forEach((element) => element.classList.add("visible"));
+<section id="projects">
+  <div class="container">
+    <div class="section-heading">
+      <span class="small">Things I've built</span>
+      <h2>Featured Projects</h2>
+      <p>Practical applications developed using different technologies</p>
+    </div>
+
+    <div class="projects-grid">
+      <article class="glass project-card reveal">
+        <span class="project-number">01 / AI APPLICATION</span>
+        <h3>StudyMate AI</h3>
+        <p>An AI-powered study assistant with an AI tutor, notes summarizer,
+          quiz generator, flashcards, PDF question answering and coding assistance.</p>
+        <div class="tags"><span>Python</span><span>Streamlit</span><span>Gemini API</span><span>AI</span></div>
+        <div class="project-links">
+          <a href="https://github.com/dharshinipriya-2006/StudyMate-AI" target="_blank">GitHub ↗</a>
+          <a href="https://studymate-ai-hg7bg3dhd6krxonyd3pu42.streamlit.app/" target="_blank">Live Demo ↗</a>
+        </div>
+      </article>
+
+      <article class="glass project-card reveal">
+        <span class="project-number">02 / MACHINE LEARNING</span>
+        <h3>Chennai House Price Prediction</h3>
+        <p>A machine learning application that predicts Chennai property prices
+          using property features and a trained Random Forest regression model.</p>
+        <div class="tags"><span>Python</span><span>Scikit-learn</span><span>Pandas</span><span>Streamlit</span></div>
+        <div class="project-links">
+          <a href="https://github.com/dharshinipriya-2006/chennai-house-price-prediction" target="_blank">GitHub ↗</a>
+          <a href="https://chennai-house-price-prediction-6npqbfxustqhhy8h5hqhgo.streamlit.app/" target="_blank">Live Demo ↗</a>
+        </div>
+      </article>
+
+      <article class="glass project-card reveal">
+        <span class="project-number">03 / CLOUD APPLICATION</span>
+        <h3>CloudKart</h3>
+        <p>A cloud-native e-commerce application with product browsing,
+          shopping cart functionality and a web-based shopping experience.</p>
+        <div class="tags"><span>Python</span><span>Flask</span><span>Docker</span><span>Cloud</span></div>
+        <div class="project-links">
+          <a href="https://github.com/dharshinipriya-2006/cloud-native-ecommerce" target="_blank">GitHub ↗</a>
+          <a href="https://cloud-native-ecommerce-ljvm.onrender.com" target="_blank">Live Demo ↗</a>
+        </div>
+      </article>
+
+      <article class="glass project-card reveal">
+        <span class="project-number">04 / AI & COMPUTER VISION</span>
+        <h3>Safe Navigation Assistant</h3>
+        <p>An assistive navigation project concept designed to support
+          visually impaired users through object detection and voice guidance.</p>
+        <div class="tags"><span>YOLOv8</span><span>Python</span><span>FastAPI</span><span>Computer Vision</span></div>
+        <div class="project-links"><span style="color:var(--muted);font-size:13px;">Coming Soon</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="container">
+    <div class="section-heading">
+      <span class="small">Learning through experience</span>
+      <h2>Internship Experience</h2>
+      <p>Practical exposure and technical learning</p>
+    </div>
+    <div class="timeline">
+      <div class="glass timeline-card reveal">
+        <h3>Machine Learning Intern</h3>
+        <div class="company">El Deah Technologies · May – June 2026</div>
+        <p>Worked on data preprocessing, handling missing values,
+          regression model training, evaluation and model deployment preparation.</p>
+      </div>
+      <div class="glass timeline-card reveal">
+        <h3>Cloud Intern</h3>
+        <div class="company">El Deah Technologies · December 2024</div>
+        <p>Gained practical exposure to Google Cloud Console and worked
+          on a cloud-native e-commerce website project.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="container">
+    <div class="section-heading">
+      <span class="small">Academic background</span>
+      <h2>Education</h2>
+    </div>
+    <div class="glass education-card reveal">
+      <h3>B.E. Computer Science and Engineering</h3>
+      <p>P.A. College of Engineering and Technology, Pollachi</p>
+      <p>2023 – 2027</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="section-heading">
+      <span class="small">Let's connect</span>
+      <h2>Contact Me</h2>
+    </div>
+    <div class="glass contact-card reveal">
+      <h3>Have an opportunity or project in mind?</h3>
+      <p>I'm interested in software development, AI/ML and cloud opportunities.
+        Feel free to connect with me.</p>
+      <div class="contact-links">
+        <a class="btn btn-primary" href="mailto:dharshinipriyas2006@gmail.com">Send Email ↗</a>
+        <a class="btn btn-outline" href="https://github.com/dharshinipriya-2006" target="_blank">GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  © 2026 Dharshini Priya · Designed with passion and curiosity.
+</footer>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+  menuBtn.textContent = navLinks.classList.contains("open") ? "✕" : "☰";
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuBtn.textContent = "☰";
+  });
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("show");
+      observer.unobserve(entry.target);
     }
-  </script>
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(element => observer.observe(element));
+</script>
 
 </body>
 </html>
-
-
-  
